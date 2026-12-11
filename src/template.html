@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>礦石數碼牧場 — 數碼暴龍 × 牧場物語</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><text y='26' font-size='26'>🦖</text></svg>" />
+  <meta name="description" content="GBA 礦石鎮風格數碼暴龍牧場物語網頁遊戲：育成進化、暴龍機搖擺訓練、種植數碼肉、執便便施肥，支援同屏2P與多視窗多人一齊砌農場！" />
+  <style>
+/* __INLINE_CSS__ */
+  </style>
+</head>
+<body>
+  <div id="app">
+    <!-- Top Mineral Town Honey-Wood HUD -->
+    <header class="hud-top">
+      <div class="hud-group">
+        <span class="wood-pill" id="hud-day">第1日 ☀️ 08:30</span>
+        <span class="wood-pill" id="hud-bits">🪙 350 Bits</span>
+        <span class="wood-pill" id="hud-water">💧 20/20</span>
+        <span class="wood-pill" id="hud-poop" style="display:none">💩 便便 ×0</span>
+      </div>
+      <div class="hud-group">
+        <button id="btn-open-shop" class="wood-btn primary">🥚 商店 / 數碼蛋</button>
+        <button id="btn-open-codex" class="wood-btn">📖 進化圖鑑</button>
+        <button id="btn-toggle-p2" class="wood-btn">👥 加入2P同屏</button>
+        <button id="btn-open-coop" class="wood-btn">🌐 房號 MINERAL-01</button>
+        <button id="btn-open-importer" class="wood-btn">🎨 匯入精靈圖</button>
+        <button id="btn-mobile-panel" class="wood-btn mobile-panel-toggle">🐾 育成欄</button>
+        <button id="btn-mute" class="wood-btn" title="開關音效">🔊</button>
+      </div>
+    </header>
+
+    <!-- Main Farm Viewport + Right Digimon Care Sidebar -->
+    <main class="main-area">
+      <section class="canvas-wrap">
+        <canvas id="game-canvas"></canvas>
+        <div class="canvas-overlay-tl">
+          <div class="mini-badge" id="canvas-chat-hint">🎮 WASD 行路｜點擊種田/砌嘢/執便便/摸暴龍｜1-8 切工具</div>
+        </div>
+      </section>
+
+      <aside id="side-panel" class="side-panel">
+        <div class="panel-card">
+          <h1 class="panel-title" style="font-size:14px">
+            <span>🐾 農場數碼暴龍</span>
+            <span id="digi-count-label" style="font-size:12px;color:#8a5624">3 / 8 隻</span>
+          </h1>
+          <div id="digi-roster" class="digi-roster"></div>
+        </div>
+
+        <div class="panel-card" id="digi-inspector"></div>
+
+        <div class="panel-card">
+          <div class="panel-title">🎒 農作物 &amp; 育成背包</div>
+          <div id="inv-summary" style="display:flex;flex-wrap:wrap;gap:6px 10px;font-size:12px;font-weight:700;color:#5c3818"></div>
+        </div>
+      </aside>
+    </main>
+
+    <!-- Bottom Mineral Town Wooden Hotbar + Sub-Tray -->
+    <footer class="hud-bottom-wrap">
+      <div id="sub-tray" class="sub-tray hidden"></div>
+      <div id="toolbar" class="toolbar"></div>
+    </footer>
+  </div>
+
+  <!-- Generic Modal (Shop, Evolution Codex, Multiplayer Room, Spriters Resource Importer) -->
+  <div id="modal-backdrop" class="modal-backdrop hidden">
+    <div class="modal-box">
+      <div class="modal-header">
+        <span id="modal-title">標題</span>
+        <button id="modal-close" class="wood-btn">✕ 關閉</button>
+      </div>
+      <div id="modal-body" class="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Retro Digimon Pendulum COLOR Shake Training Overlay -->
+  <div id="training-backdrop" class="modal-backdrop hidden">
+    <div class="modal-box" style="max-width:460px;background:transparent;border:none;box-shadow:none">
+      <div class="pendulum-shell">
+        <div id="training-title" style="font-size:15px;font-weight:900;letter-spacing:0.3px">📟 Digimon Pendulum COLOR 搖擺訓練</div>
+        <div class="pendulum-bezel">
+          <div id="training-lcd" class="pendulum-lcd">
+            <canvas id="training-sprite" width="136" height="84" style="width:204px;height:126px;image-rendering:pixelated;display:block;margin:0 auto"></canvas>
+            <div id="training-status" style="margin-top:6px"></div>
+          </div>
+        </div>
+        <div style="margin-top:10px">
+          <button id="btn-pendulum-shake" class="pendulum-shake-btn">📳 狂撳搖動！(SPACE)</button>
+          <button id="btn-pendulum-close" class="wood-btn primary" style="display:none;font-size:15px;padding:9px 24px">🎉 完成訓練返回農場</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+/* __INLINE_JS__ */
+  </script>
+</body>
+</html>
