@@ -3,48 +3,50 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>礦石數碼牧場 — 數碼暴龍 × 牧場物語</title>
+  <title>礦石數碼村莊 — 數碼暴龍 × 牧場物語</title>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><text y='26' font-size='26'>🦖</text></svg>" />
-  <meta name="description" content="GBA 礦石鎮風格數碼暴龍牧場物語網頁遊戲：育成進化、暴龍機搖擺訓練、種植數碼肉、執便便施肥，支援同屏2P與多視窗多人一齊砌農場！" />
+  <meta name="description" content="高精細礦石鎮村莊風格 × 數碼暴龍 Pendulum COLOR Version 0 網頁遊戲：4隻數碼暴龍跟住你行、村莊孵化屋孵蛋、節奏與閃避特訓小遊戲、種田砌村莊同多人聯機！" />
   <style>
 /* __INLINE_CSS__ */
   </style>
 </head>
 <body>
   <div id="app">
-    <!-- Top Mineral Town Honey-Wood HUD -->
+    <!-- Top Mineral Town Village Woodgrain HUD -->
     <header class="hud-top">
       <div class="hud-group">
-        <span class="wood-pill" id="hud-day">第1日 ☀️ 08:30</span>
-        <span class="wood-pill" id="hud-bits">🪙 350 Bits</span>
+        <span class="wood-pill" id="hud-day">第1日 ☀️ 09:00</span>
+        <span class="wood-pill" id="hud-bits">🪙 420 Bits</span>
         <span class="wood-pill" id="hud-water">💧 20/20</span>
         <span class="wood-pill" id="hud-poop" style="display:none">💩 便便 ×0</span>
       </div>
       <div class="hud-group">
-        <button id="btn-open-shop" class="wood-btn primary">🥚 商店 / 數碼蛋</button>
-        <button id="btn-open-codex" class="wood-btn">📖 進化圖鑑</button>
-        <button id="btn-toggle-p2" class="wood-btn">👥 加入2P同屏</button>
-        <button id="btn-open-coop" class="wood-btn">🌐 房號 MINERAL-01</button>
-        <button id="btn-open-importer" class="wood-btn">🎨 匯入精靈圖</button>
-        <button id="btn-mobile-panel" class="wood-btn mobile-panel-toggle">🐾 育成欄</button>
+        <button id="btn-open-hatchery" class="wood-btn primary">🥚 孵化屋</button>
+        <button id="btn-open-shop" class="wood-btn">🏪 市集</button>
+        <button id="btn-open-codex" class="wood-btn">📖 圖鑑</button>
+        <button id="btn-toggle-follow" class="wood-btn active">🐾 跟隨</button>
+        <button id="btn-toggle-p2" class="wood-btn">👥 2P</button>
+        <button id="btn-open-coop" class="wood-btn">🌐 MINERAL-01</button>
+        <button id="btn-open-importer" class="wood-btn">🎨 匯入</button>
+        <button id="btn-mobile-panel" class="wood-btn mobile-panel-toggle">🐾 隊伍</button>
         <button id="btn-mute" class="wood-btn" title="開關音效">🔊</button>
       </div>
     </header>
 
-    <!-- Main Farm Viewport + Right Digimon Care Sidebar -->
+    <!-- Main Village Viewport + Right 4-Digimon Party Sidebar -->
     <main class="main-area">
       <section class="canvas-wrap">
         <canvas id="game-canvas"></canvas>
         <div class="canvas-overlay-tl">
-          <div class="mini-badge" id="canvas-chat-hint">🎮 WASD 行路｜點擊種田/砌嘢/執便便/摸暴龍｜1-8 切工具</div>
+          <div class="mini-badge" id="canvas-chat-hint">🎮 WASD 行路（4隻暴龍會跟住你！）｜點孵化屋孵蛋｜點訓練場玩特訓｜1-8 切工具</div>
         </div>
       </section>
 
       <aside id="side-panel" class="side-panel">
         <div class="panel-card">
           <h1 class="panel-title" style="font-size:14px">
-            <span>🐾 農場數碼暴龍</span>
-            <span id="digi-count-label" style="font-size:12px;color:#8a5624">3 / 8 隻</span>
+            <span>🐾 我的數碼小隊</span>
+            <span id="digi-count-label" style="font-size:12px;color:#8a5624">3 / 4 隻</span>
           </h1>
           <div id="digi-roster" class="digi-roster"></div>
         </div>
@@ -65,7 +67,7 @@
     </footer>
   </div>
 
-  <!-- Generic Modal (Shop, Evolution Codex, Multiplayer Room, Spriters Resource Importer) -->
+  <!-- Generic Modal (Village Hatchery, Market Shop, 34-Entry Codex, Co-op Room, Sprite Importer) -->
   <div id="modal-backdrop" class="modal-backdrop hidden">
     <div class="modal-box">
       <div class="modal-header">
@@ -76,20 +78,29 @@
     </div>
   </div>
 
-  <!-- Retro Digimon Pendulum COLOR Shake Training Overlay -->
+  <!-- Skill-Based Village Training Arena Modal (Mode A: Precision Timing Shot | Mode B: Dodge & Catch Arena) -->
   <div id="training-backdrop" class="modal-backdrop hidden">
-    <div class="modal-box" style="max-width:460px;background:transparent;border:none;box-shadow:none">
-      <div class="pendulum-shell">
-        <div id="training-title" style="font-size:15px;font-weight:900;letter-spacing:0.3px">📟 Digimon Pendulum COLOR 搖擺訓練</div>
-        <div class="pendulum-bezel">
-          <div id="training-lcd" class="pendulum-lcd">
-            <canvas id="training-sprite" width="136" height="84" style="width:204px;height:126px;image-rendering:pixelated;display:block;margin:0 auto"></canvas>
-            <div id="training-status" style="margin-top:6px"></div>
-          </div>
+    <div class="modal-box" style="max-width:480px">
+      <div class="modal-header">
+        <span id="training-title">🏟️ 村莊數碼特訓場</span>
+        <button id="btn-training-x" class="wood-btn">✕ 離開</button>
+      </div>
+      <div class="modal-body" style="text-align:center">
+        <div style="display:flex;gap:8px;justify-content:center;margin-bottom:10px;flex-wrap:wrap">
+          <button id="btn-mode-timing" class="wood-btn active">🎯 節奏聚能射擊 (3回合)</button>
+          <button id="btn-mode-dodge" class="wood-btn">🛡️ 閃避接球特訓 (10秒)</button>
         </div>
-        <div style="margin-top:10px">
-          <button id="btn-pendulum-shake" class="pendulum-shake-btn">📳 狂撳搖動！(SPACE)</button>
-          <button id="btn-pendulum-close" class="wood-btn primary" style="display:none;font-size:15px;padding:9px 24px">🎉 完成訓練返回農場</button>
+
+        <div class="arena-screen-frame">
+          <canvas id="training-canvas" width="320" height="176" style="width:100%;max-width:400px;height:auto;border-radius:8px;display:block;margin:0 auto;image-rendering:pixelated;touch-action:none"></canvas>
+        </div>
+
+        <div id="training-status" style="margin:10px 0;font-weight:800;color:#4a260a"></div>
+
+        <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap">
+          <button id="btn-timing-lock" class="wood-btn primary" style="font-size:15px;padding:9px 26px">⚡ 精準鎖定發射！(SPACE)</button>
+          <button id="btn-training-again" class="wood-btn active" style="display:none;font-size:14px;padding:8px 18px">🔁 再練一局</button>
+          <button id="btn-training-close" class="wood-btn primary" style="display:none;font-size:14px;padding:8px 22px">🎉 完成返村莊</button>
         </div>
       </div>
     </div>
